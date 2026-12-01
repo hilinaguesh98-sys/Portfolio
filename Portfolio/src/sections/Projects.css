@@ -50,7 +50,7 @@
   box-shadow: 0 24px 60px rgb(0 0 0 / 12%);
 }
 
-.project-card__media {
+.project-image-placeholder {
   display: flex;
   aspect-ratio: 16 / 9;
   flex-direction: column;
@@ -65,10 +65,14 @@
   font-size: 0.8rem;
 }
 
-.project-card__placeholder-icon {
+.project-image-placeholder__icon {
   width: 2rem;
   height: 2rem;
   color: var(--color-accent);
+}
+
+.project-card > .project-image-placeholder {
+  border-bottom: 1px solid var(--color-border);
 }
 
 .project-card__content {
@@ -118,55 +122,159 @@
   border-top: 1px solid var(--color-border);
 }
 
-.project-card__details summary {
+.project-card__details-button {
   display: inline-flex;
   min-height: 42px;
   align-items: center;
   padding: 0.55rem 0.85rem;
   border: 1px solid rgb(100 140 255 / 55%);
   border-radius: 6px;
+  background: transparent;
   color: var(--color-text-primary);
   cursor: pointer;
   font-size: 0.8rem;
   font-weight: 550;
-  list-style: none;
 }
 
-.project-card__details summary::-webkit-details-marker {
-  display: none;
-}
-
-.project-card__details summary::marker {
-  content: '';
-}
-
-.project-card__details summary:hover {
+.project-card__details-button:hover {
   border-color: var(--color-accent);
   background: rgb(100 140 255 / 12%);
 }
 
-.project-card__details-close,
-.project-card__details[open] .project-card__details-open {
-  display: none;
+.project-detail-modal {
+  width: min(760px, calc(100vw - 2rem));
+  max-width: none;
+  max-height: min(90vh, 900px);
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  box-shadow: 0 28px 90px rgb(0 0 0 / 45%);
 }
 
-.project-card__details[open] .project-card__details-close {
-  display: inline;
+.project-detail-modal::backdrop {
+  background: rgb(5 6 9 / 78%);
+  backdrop-filter: blur(5px);
 }
 
-.project-card__details-content {
-  margin-top: 0.85rem;
+.project-detail-modal__content {
+  padding: clamp(1.25rem, 4vw, 2rem);
+}
+
+.project-detail-modal__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.project-detail-modal__eyebrow {
+  margin: 0 0 0.45rem;
+  color: var(--color-accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.project-detail-modal__header h2 {
+  margin: 0;
+  font-size: clamp(1.6rem, 4vw, 2.25rem);
+  font-weight: 650;
+  letter-spacing: -0.06em;
+}
+
+.project-detail-modal__close {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+  background: transparent;
   color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.project-detail-modal__close:hover {
+  border-color: var(--color-accent);
+  color: var(--color-text-primary);
+}
+
+.project-detail-modal__close svg {
+  width: 20px;
+  height: 20px;
+}
+
+.project-detail-modal__body {
+  display: grid;
+  gap: 1.25rem;
+  padding-block: 1.5rem;
+}
+
+.project-detail-modal__body h3 {
+  margin: 0 0 0.4rem;
   font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.project-detail-modal__body p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
   line-height: 1.7;
 }
 
-.project-card__details-content p {
+.project-detail-modal__technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
   margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.project-card__details-content p + p {
-  margin-top: 0.5rem;
+.project-detail-modal__technologies li {
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 3%);
+  font-size: 0.8rem;
+}
+
+.project-detail-modal__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.project-detail-modal__links button {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 150px;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+  background: rgb(255 255 255 / 2%);
+  color: var(--color-text-primary);
+  font-size: 0.8rem;
+  text-align: left;
+}
+
+.project-detail-modal__links button span {
+  color: var(--color-text-secondary);
+  font-size: 0.7rem;
+}
+
+.project-detail-modal__links button:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
 }
 
 .project-card__links {
@@ -205,5 +313,10 @@
 
   .project-card__links {
     justify-content: flex-start;
+  }
+
+  .project-detail-modal {
+    width: calc(100vw - 1rem);
+    max-height: 94vh;
   }
 }

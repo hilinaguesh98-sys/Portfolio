@@ -1,23 +1,9 @@
-function ProjectCard({ project }) {
+import ProjectImagePlaceholder from './ProjectImagePlaceholder.jsx'
+
+function ProjectCard({ project, onViewDetails }) {
   return (
     <article aria-labelledby={`${project.slug}-title`} className="project-card">
-      <div
-        aria-label={`${project.name} project preview placeholder`}
-        className="project-card__media"
-        role="img"
-      >
-        <svg
-          aria-hidden="true"
-          className="project-card__placeholder-icon"
-          fill="none"
-          viewBox="0 0 32 32"
-        >
-          <rect height="21" rx="3" stroke="currentColor" strokeWidth="1.5" width="26" x="3" y="5.5" />
-          <circle cx="11" cy="12.5" r="2" stroke="currentColor" strokeWidth="1.5" />
-          <path d="m5 23 7-7 4 4 4-5 7 8" stroke="currentColor" strokeLinejoin="round" strokeWidth="1.5" />
-        </svg>
-        <span>Project preview placeholder</span>
-      </div>
+      <ProjectImagePlaceholder projectName={project.name} />
 
       <div className="project-card__content">
         <header className="project-card__header">
@@ -37,18 +23,13 @@ function ProjectCard({ project }) {
         )}
 
         <div className="project-card__actions">
-          <details className="project-card__details">
-            <summary>
-              <span className="project-card__details-open">View Details</span>
-              <span className="project-card__details-close">Hide Details</span>
-            </summary>
-            <div className="project-card__details-content">
-              <p>{project.details}</p>
-              {project.technologies.length > 0 && (
-                <p>Confirmed technology: {project.technologies.join(', ')}</p>
-              )}
-            </div>
-          </details>
+            <button
+              className="project-card__details-button"
+              onClick={() => onViewDetails(project)}
+              type="button"
+            >
+              View Details
+            </button>
 
           <div aria-label={`${project.name} project links`} className="project-card__links">
             <button

@@ -1,8 +1,12 @@
+import { useState } from 'react'
 import ProjectCard from '../components/ProjectCard.jsx'
+import ProjectDetailModal from '../components/ProjectDetailModal.jsx'
 import projects from '../data/projects.js'
 import './Projects.css'
 
 function Projects() {
+  const [selectedProject, setSelectedProject] = useState(null)
+
   return (
     <section
       aria-labelledby="projects-title"
@@ -22,10 +26,20 @@ function Projects() {
 
         <div className="projects-grid">
           {projects.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
+            <ProjectCard
+              key={project.slug}
+              onViewDetails={setSelectedProject}
+              project={project}
+            />
           ))}
         </div>
       </div>
+      {selectedProject && (
+        <ProjectDetailModal
+          onClose={() => setSelectedProject(null)}
+          project={selectedProject}
+        />
+      )}
     </section>
   )
 }
