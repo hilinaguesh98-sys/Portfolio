@@ -5,8 +5,8 @@ import About from './sections/About.jsx'
 import Skills from './sections/Skills.jsx'
 import Projects from './sections/Projects.jsx'
 import Education from './sections/Education.jsx'
-
-const sectionIds = ['contact']
+import Contact from './sections/Contact.jsx'
+import Footer from './components/Footer.jsx'
 
 function App() {
   return (
@@ -18,15 +18,9 @@ function App() {
         <Skills />
         <Projects />
         <Education />
-        {sectionIds.map((sectionId) => (
-          <span
-            aria-hidden="true"
-            className="section-anchor"
-            id={sectionId}
-            key={sectionId}
-          />
-        ))}
+        <Contact />
       </main>
+      <Footer />
     </Layout>
   )
 }
