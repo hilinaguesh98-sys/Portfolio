@@ -73,6 +73,7 @@
 .contact-links a {
   text-decoration-color: rgb(100 140 255 / 55%);
   text-underline-offset: 0.2em;
+  transition: color 160ms ease;
 }
 
 .contact-links a:hover {
@@ -97,6 +98,9 @@
   font-size: var(--font-size-small);
   font-weight: 550;
   text-decoration: none;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
 }
 
 .contact-cv-button:hover:not(:disabled) {
@@ -175,14 +179,12 @@
 
 .contact-form__field input::placeholder,
 .contact-form__field textarea::placeholder {
-  color: #777b86;
+  color: #828692;
 }
 
 .contact-form__field input:focus,
 .contact-form__field textarea:focus {
   border-color: var(--color-accent);
-  outline: 2px solid rgb(100 140 255 / 20%);
-  outline-offset: 1px;
 }
 
 .contact-form__submit {
@@ -192,10 +194,11 @@
   border: 1px solid var(--color-accent);
   border-radius: 7px;
   background: var(--color-accent);
-  color: #fff;
+  color: var(--color-on-accent);
   cursor: pointer;
   font-size: var(--font-size-small);
   font-weight: 600;
+  transition: background-color 160ms ease;
 }
 
 .contact-form__submit:hover {
@@ -241,5 +244,13 @@
 
   .contact-form__submit {
     width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-links a,
+  .contact-cv-button,
+  .contact-form__submit {
+    transition: none;
   }
 }

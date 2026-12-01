@@ -9,17 +9,23 @@ function ProjectDetailModal({ project, onClose }) {
     if (dialog && !dialog.open) {
       dialog.showModal()
     }
-
-    return () => {
-      if (dialog?.open) {
-        dialog.close()
-      }
-    }
   }, [])
 
   function closeOnBackdropClick(event) {
     if (event.target === dialogRef.current) {
       dialogRef.current.close()
+    }
+  }
+
+  function closeOnCancel(event) {
+    event.preventDefault()
+    dialogRef.current?.close()
+  }
+
+  function closeOnEscape(event) {
+    if (event.key === 'Escape') {
+      event.preventDefault()
+      dialogRef.current?.close()
     }
   }
 
@@ -29,7 +35,9 @@ function ProjectDetailModal({ project, onClose }) {
       aria-modal="true"
       className="project-detail-modal"
       onClick={closeOnBackdropClick}
+      onCancel={closeOnCancel}
       onClose={onClose}
+      onKeyDown={closeOnEscape}
       ref={dialogRef}
     >
       <div className="project-detail-modal__content">

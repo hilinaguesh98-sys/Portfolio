@@ -23,13 +23,13 @@ function ProjectCard({ project, onViewDetails }) {
         )}
 
         <div className="project-card__actions">
-            <button
-              className="project-card__details-button"
-              onClick={() => onViewDetails(project)}
-              type="button"
-            >
-              View Details
-            </button>
+          <button
+            className="project-card__details-button"
+            onClick={() => onViewDetails(project)}
+            type="button"
+          >
+            View Details
+          </button>
 
           <div aria-label={`${project.name} project links`} className="project-card__links">
             <button

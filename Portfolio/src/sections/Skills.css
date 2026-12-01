@@ -55,6 +55,11 @@
   background:
     linear-gradient(145deg, rgb(100 140 255 / 5%), transparent 48%),
     var(--color-surface);
+  transition: border-color 180ms ease;
+}
+
+.skills-category:hover {
+  border-color: rgb(100 140 255 / 32%);
 }
 
 .skills-category__header h3 {
@@ -91,6 +96,14 @@
   border: 1px solid var(--color-border);
   border-radius: 8px;
   background: rgb(255 255 255 / 2%);
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.skill-card:hover {
+  border-color: rgb(100 140 255 / 32%);
+  background: rgb(255 255 255 / 4%);
 }
 
 .skill-card__icon {
@@ -154,5 +167,12 @@
 
   .skills-category__header p {
     min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-category,
+  .skill-card {
+    transition: none;
   }
 }

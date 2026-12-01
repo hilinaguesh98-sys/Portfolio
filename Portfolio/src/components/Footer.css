@@ -46,6 +46,7 @@
 .site-footer__links a {
   color: var(--color-text-primary);
   text-decoration: none;
+  transition: color 160ms ease;
 }
 
 .site-footer__links a:hover {
@@ -65,5 +66,11 @@
 
   .site-footer__links {
     justify-content: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-footer__links a {
+    transition: none;
   }
 }

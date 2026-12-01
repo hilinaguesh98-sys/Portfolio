@@ -14,7 +14,11 @@ function Footer() {
         <p className="site-footer__copyright">
           &copy; {new Date().getFullYear()} {siteConfig.name}
         </p>
-        <nav aria-label="Footer links" className="site-footer__links">
+        <div
+          aria-label="Social profile links"
+          className="site-footer__links"
+          role="group"
+        >
           {github ? (
             <a href={github} rel="noreferrer" target="_blank">
               GitHub
@@ -29,7 +33,7 @@ function Footer() {
           ) : (
             <span>LinkedIn profile to be added</span>
           )}
-        </nav>
+        </div>
       </div>
     </footer>
   )

@@ -133,7 +133,7 @@
 
 .hero__button--primary {
   background: var(--color-accent);
-  color: #fff;
+  color: var(--color-on-accent);
 }
 
 .hero__button--primary:hover {
