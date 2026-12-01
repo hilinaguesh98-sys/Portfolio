@@ -3,9 +3,10 @@ import Navigation from './components/Navigation.jsx'
 import Hero from './sections/Hero.jsx'
 import About from './sections/About.jsx'
 import Skills from './sections/Skills.jsx'
+import Projects from './sections/Projects.jsx'
 import Education from './sections/Education.jsx'
 
-const sectionIds = ['projects', 'contact']
+const sectionIds = ['contact']
 
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
         <Hero />
         <About />
         <Skills />
+        <Projects />
         <Education />
         {sectionIds.map((sectionId) => (
           <span
