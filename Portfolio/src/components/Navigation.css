@@ -1,0 +1,191 @@
+.site-header {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  border-bottom: 1px solid var(--color-border);
+  background: rgb(16 17 20 / 88%);
+  backdrop-filter: blur(16px);
+}
+
+.site-nav {
+  position: relative;
+  width: min(100%, var(--content-width));
+  min-height: var(--navigation-height);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 4rem);
+}
+
+.site-nav__inner {
+  display: flex;
+  min-height: var(--navigation-height);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.site-nav__brand {
+  color: var(--color-text-primary);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.08em;
+  text-decoration: none;
+}
+
+.site-nav__brand span {
+  color: var(--color-accent);
+}
+
+.primary-nav__list {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.4vw, 2rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.primary-nav__link {
+  position: relative;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-small);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.primary-nav__link:hover,
+.primary-nav__link[aria-current='location'] {
+  color: var(--color-text-primary);
+}
+
+.primary-nav__link[aria-current='location']::after {
+  position: absolute;
+  right: 0;
+  bottom: 0.4rem;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-accent);
+  content: '';
+}
+
+.primary-nav__link--contact {
+  padding-inline: var(--space-4);
+  border: 1px solid rgb(100 140 255 / 55%);
+  border-radius: 6px;
+  color: var(--color-text-primary);
+}
+
+.primary-nav__link--contact:hover,
+.primary-nav__link--contact[aria-current='location'] {
+  border-color: var(--color-accent);
+  background: rgb(100 140 255 / 12%);
+  color: var(--color-text-primary);
+}
+
+.primary-nav__link--contact[aria-current='location']::after {
+  display: none;
+}
+
+.site-nav__toggle {
+  display: none;
+}
+
+@media (max-width: 800px) {
+  .site-nav {
+    padding-inline: 1.25rem;
+  }
+
+  .site-nav__toggle {
+    display: flex;
+    width: 44px;
+    height: 44px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--color-text-primary);
+    cursor: pointer;
+  }
+
+  .site-nav__toggle span {
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition:
+      transform 160ms ease,
+      opacity 160ms ease;
+  }
+
+  .site-nav__toggle.is-open span:first-child {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .site-nav__toggle.is-open span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .site-nav__toggle.is-open span:last-child {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .primary-nav {
+    position: absolute;
+    top: 100%;
+    right: 1.25rem;
+    left: 1.25rem;
+    display: none;
+    padding: var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: 0 0 8px 8px;
+    background: var(--color-surface);
+    box-shadow: 0 16px 32px rgb(0 0 0 / 28%);
+  }
+
+  .primary-nav.is-open {
+    display: block;
+  }
+
+  .primary-nav__list {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .primary-nav__link {
+    width: 100%;
+    min-height: 48px;
+    padding-inline: var(--space-3);
+  }
+
+  .primary-nav__link[aria-current='location']::after {
+    right: auto;
+    bottom: 0;
+    left: var(--space-3);
+    width: 24px;
+  }
+
+  .primary-nav__link--contact {
+    justify-content: center;
+    margin-top: var(--space-2);
+  }
+
+  .primary-nav__link--contact[aria-current='location']::after {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav__toggle span,
+  .primary-nav__link {
+    transition: none;
+  }
+}
