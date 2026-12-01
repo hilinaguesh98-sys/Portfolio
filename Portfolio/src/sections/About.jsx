@@ -30,10 +30,6 @@ function About() {
 
         <aside aria-label="Academic snapshot" className="about-section__card">
           <p className="about-section__card-label">Academic snapshot</p>
-          <div className="about-section__cgpa">
-            <span>CGPA</span>
-            <strong>3.85</strong>
-          </div>
           <div className="about-section__detail">
             <span>Program</span>
             <strong>Computer Science and Engineering</strong>

@@ -53,13 +53,17 @@
   border: 1px solid var(--color-border);
   border-radius: 12px;
   background:
-    linear-gradient(145deg, rgb(100 140 255 / 5%), transparent 48%),
+    linear-gradient(
+      145deg,
+      rgb(var(--color-accent-rgb) / 5%),
+      transparent 48%
+    ),
     var(--color-surface);
   transition: border-color 180ms ease;
 }
 
 .skills-category:hover {
-  border-color: rgb(100 140 255 / 32%);
+  border-color: rgb(var(--color-accent-rgb) / 32%);
 }
 
 .skills-category__header h3 {
@@ -95,15 +99,15 @@
   padding: 0.55rem 0.6rem;
   border: 1px solid var(--color-border);
   border-radius: 8px;
-  background: rgb(255 255 255 / 2%);
+  background: rgb(var(--color-soft-brown-rgb) / 7%);
   transition:
     background-color 160ms ease,
     border-color 160ms ease;
 }
 
 .skill-card:hover {
-  border-color: rgb(100 140 255 / 32%);
-  background: rgb(255 255 255 / 4%);
+  border-color: rgb(var(--color-accent-rgb) / 32%);
+  background: rgb(var(--color-soft-brown-rgb) / 12%);
 }
 
 .skill-card__icon {
@@ -114,34 +118,23 @@
   place-items: center;
   border: 1px solid currentColor;
   border-radius: 7px;
-  background: rgb(255 255 255 / 3%);
+  background: rgb(var(--color-soft-brown-rgb) / 12%);
   font-size: 0.65rem;
   font-weight: 700;
   letter-spacing: -0.04em;
 }
 
-.skill-card__icon--blue {
-  color: #82a6ff;
+.skill-card__icon--earth {
+  color: var(--color-earth-brown);
 }
 
-.skill-card__icon--yellow {
-  color: #e8c66a;
+.skill-card__icon--soft {
+  color: var(--color-dark-chocolate);
+  background: rgb(var(--color-soft-brown-rgb) / 20%);
 }
 
-.skill-card__icon--purple {
-  color: #b49aff;
-}
-
-.skill-card__icon--orange {
-  color: #f29a70;
-}
-
-.skill-card__icon--cyan {
-  color: #77d7e8;
-}
-
-.skill-card__icon--neutral {
-  color: #e0e1e5;
+.skill-card__icon--chocolate {
+  color: var(--color-dark-chocolate);
 }
 
 .skill-card__name {

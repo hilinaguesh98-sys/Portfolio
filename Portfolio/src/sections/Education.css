@@ -45,7 +45,10 @@
   bottom: -2rem;
   left: 7px;
   width: 1px;
-  background: linear-gradient(var(--color-accent), rgb(100 140 255 / 8%));
+  background: linear-gradient(
+    var(--color-accent),
+    rgb(var(--color-accent-rgb) / 8%)
+  );
   content: '';
 }
 
@@ -58,7 +61,7 @@
   width: 15px;
   height: 15px;
   place-items: center;
-  border: 1px solid rgb(100 140 255 / 65%);
+  border: 1px solid rgb(var(--color-accent-rgb) / 65%);
   border-radius: 50%;
   background: var(--color-background);
 }
@@ -68,7 +71,7 @@
   height: 5px;
   border-radius: 50%;
   background: var(--color-accent);
-  box-shadow: 0 0 12px rgb(100 140 255 / 70%);
+  box-shadow: 0 0 12px rgb(var(--color-accent-rgb) / 25%);
 }
 
 .education-card {
@@ -76,16 +79,13 @@
   border: 1px solid var(--color-border);
   border-radius: 12px;
   background:
-    linear-gradient(145deg, rgb(100 140 255 / 5%), transparent 48%),
+    linear-gradient(
+      145deg,
+      rgb(var(--color-accent-rgb) / 5%),
+      transparent 48%
+    ),
     var(--color-surface);
-  box-shadow: 0 24px 60px rgb(0 0 0 / 15%);
-}
-
-.education-card__top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1.5rem;
+  box-shadow: 0 24px 60px rgb(var(--color-dark-chocolate-rgb) / 8%);
 }
 
 .education-card__eyebrow {
@@ -109,27 +109,6 @@
   margin: 0.65rem 0 0;
   color: var(--color-text-secondary);
   font-size: var(--font-size-small);
-}
-
-.education-card__score {
-  display: grid;
-  min-width: 82px;
-  gap: 0.2rem;
-  justify-items: end;
-}
-
-.education-card__score span {
-  color: var(--color-text-secondary);
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.education-card__score strong {
-  color: var(--color-text-primary);
-  font-size: 1.7rem;
-  font-weight: 650;
-  letter-spacing: -0.06em;
 }
 
 .education-card__coursework {
@@ -158,7 +137,7 @@
   padding: 0.55rem 0.75rem;
   border: 1px solid var(--color-border);
   border-radius: 999px;
-  background: rgb(255 255 255 / 3%);
+  background: rgb(var(--color-soft-brown-rgb) / 12%);
   color: var(--color-text-primary);
   font-size: 0.8rem;
   line-height: 1.4;
@@ -168,18 +147,5 @@
   .education-section__inner {
     grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .education-card__top {
-    flex-direction: column-reverse;
-  }
-
-  .education-card__score {
-    grid-template-columns: auto auto;
-    align-items: baseline;
-    gap: 0.5rem;
-    justify-items: start;
   }
 }

@@ -71,7 +71,7 @@
 }
 
 .contact-links a {
-  text-decoration-color: rgb(100 140 255 / 55%);
+  text-decoration-color: rgb(var(--color-accent-rgb) / 55%);
   text-underline-offset: 0.2em;
   transition: color 160ms ease;
 }
@@ -91,9 +91,9 @@
   justify-content: center;
   gap: 0.65rem;
   padding: 0.7rem 1rem;
-  border: 1px solid rgb(100 140 255 / 65%);
+  border: 1px solid rgb(var(--color-accent-rgb) / 65%);
   border-radius: 7px;
-  background: rgb(100 140 255 / 10%);
+  background: rgb(var(--color-accent-rgb) / 10%);
   color: var(--color-text-primary);
   font-size: var(--font-size-small);
   font-weight: 550;
@@ -105,7 +105,7 @@
 
 .contact-cv-button:hover:not(:disabled) {
   border-color: var(--color-accent);
-  background: rgb(100 140 255 / 18%);
+  background: rgb(var(--color-accent-rgb) / 18%);
 }
 
 .contact-cv-button:disabled {
@@ -125,9 +125,13 @@
   border: 1px solid var(--color-border);
   border-radius: 12px;
   background:
-    linear-gradient(145deg, rgb(100 140 255 / 5%), transparent 48%),
+    linear-gradient(
+      145deg,
+      rgb(var(--color-accent-rgb) / 5%),
+      transparent 48%
+    ),
     var(--color-surface);
-  box-shadow: 0 24px 60px rgb(0 0 0 / 15%);
+  box-shadow: 0 24px 60px rgb(var(--color-dark-chocolate-rgb) / 8%);
 }
 
 .contact-form-card h3 {
@@ -167,7 +171,7 @@
   padding: 0.75rem 0.85rem;
   border: 1px solid var(--color-border);
   border-radius: 7px;
-  background: rgb(0 0 0 / 14%);
+  background: rgb(var(--color-dark-chocolate-rgb) / 4%);
   color: var(--color-text-primary);
   font-size: 0.9rem;
 }
@@ -179,7 +183,7 @@
 
 .contact-form__field input::placeholder,
 .contact-form__field textarea::placeholder {
-  color: #828692;
+  color: var(--color-text-secondary);
 }
 
 .contact-form__field input:focus,
@@ -202,7 +206,7 @@
 }
 
 .contact-form__submit:hover {
-  background: #527ce9;
+  background: var(--color-accent-hover);
 }
 
 .contact-form__feedback {
@@ -215,15 +219,15 @@
 }
 
 .contact-form__feedback--success {
-  border-color: rgb(114 198 157 / 35%);
-  background: rgb(114 198 157 / 8%);
-  color: #a4e2bf;
+  border-color: rgb(var(--color-accent-rgb) / 35%);
+  background: rgb(var(--color-soft-brown-rgb) / 18%);
+  color: var(--color-text-primary);
 }
 
 .contact-form__feedback--error {
-  border-color: rgb(255 120 120 / 35%);
-  background: rgb(255 120 120 / 8%);
-  color: #ffb1b1;
+  border-color: rgb(var(--color-dark-chocolate-rgb) / 35%);
+  background: rgb(var(--color-dark-chocolate-rgb) / 5%);
+  color: var(--color-text-primary);
 }
 
 @media (max-width: 800px) {

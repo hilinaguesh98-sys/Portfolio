@@ -14,7 +14,12 @@
   width: min(55vw, 540px);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle, rgb(100 140 255 / 5%), transparent 68%);
+  background:
+    radial-gradient(
+      circle,
+      rgb(var(--color-accent-rgb) / 5%),
+      transparent 68%
+    );
   content: '';
   pointer-events: none;
 }
@@ -70,9 +75,13 @@
   border: 1px solid var(--color-border);
   border-radius: 12px;
   background:
-    radial-gradient(ellipse at 100% 0%, rgb(100 140 255 / 12%), transparent 55%),
+    radial-gradient(
+      ellipse at 100% 0%,
+      rgb(var(--color-accent-rgb) / 12%),
+      transparent 55%
+    ),
     var(--color-surface);
-  box-shadow: 0 24px 60px rgb(0 0 0 / 18%);
+  box-shadow: 0 24px 60px rgb(var(--color-dark-chocolate-rgb) / 10%);
 }
 
 .about-section__card-label {
@@ -80,26 +89,6 @@
   color: var(--color-text-secondary);
   font-size: var(--font-size-small);
   font-weight: 500;
-}
-
-.about-section__cgpa {
-  display: flex;
-  align-items: baseline;
-  gap: 0.75rem;
-  margin: 0.75rem 0 1.75rem;
-}
-
-.about-section__cgpa span {
-  color: var(--color-text-secondary);
-  font-size: var(--font-size-small);
-}
-
-.about-section__cgpa strong {
-  color: var(--color-text-primary);
-  font-size: 3.5rem;
-  font-weight: 650;
-  letter-spacing: -0.08em;
-  line-height: 1;
 }
 
 .about-section__detail {

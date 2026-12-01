@@ -30,17 +30,9 @@ function Education() {
               <span />
             </div>
             <article className="education-card">
-              <div className="education-card__top">
-                <div>
-                  <p className="education-card__eyebrow">University studies</p>
-                  <h3>Computer Science and Engineering</h3>
-                  <p className="education-card__year">Third-year student</p>
-                </div>
-                <div aria-label="CGPA 3.85" className="education-card__score">
-                  <span>CGPA</span>
-                  <strong>3.85</strong>
-                </div>
-              </div>
+              <p className="education-card__eyebrow">University studies</p>
+              <h3>Computer Science and Engineering</h3>
+              <p className="education-card__year">Third-year student</p>
 
               <div className="education-card__coursework">
                 <h4>Relevant coursework</h4>

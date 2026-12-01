@@ -1,4 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-  <rect width="48" height="48" rx="10" fill="#101114"/>
-  <text x="7" y="32" fill="#fff" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="-1.5">HG<tspan fill="#648CFF">.</tspan></text>
+  <rect width="48" height="48" rx="10" fill="#2B1E18"/>
+  <text x="7" y="32" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="-1.5">HG<tspan fill="#C6A17A">.</tspan></text>
 </svg>

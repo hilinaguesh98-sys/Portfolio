@@ -49,7 +49,7 @@
   border: 1px solid var(--color-border);
   border-radius: 12px;
   background: var(--color-surface);
-  box-shadow: 0 24px 60px rgb(0 0 0 / 12%);
+  box-shadow: 0 24px 60px rgb(var(--color-dark-chocolate-rgb) / 8%);
   transition:
     border-color 180ms ease,
     box-shadow 180ms ease,
@@ -58,8 +58,8 @@
 
 .project-card:hover {
   transform: translateY(-3px);
-  border-color: rgb(100 140 255 / 38%);
-  box-shadow: 0 28px 68px rgb(0 0 0 / 22%);
+  border-color: rgb(var(--color-accent-rgb) / 38%);
+  box-shadow: 0 28px 68px rgb(var(--color-dark-chocolate-rgb) / 14%);
 }
 
 .project-image-placeholder {
@@ -71,8 +71,12 @@
   gap: 0.65rem;
   border-bottom: 1px solid var(--color-border);
   background:
-    linear-gradient(145deg, rgb(100 140 255 / 8%), transparent 58%),
-    #14161b;
+    linear-gradient(
+      145deg,
+      rgb(var(--color-soft-brown-rgb) / 30%),
+      transparent 58%
+    ),
+    var(--color-background);
   color: var(--color-text-secondary);
   font-size: 0.8rem;
 }
@@ -122,7 +126,7 @@
   padding: 0.4rem 0.65rem;
   border: 1px solid var(--color-border);
   border-radius: 999px;
-  background: rgb(255 255 255 / 3%);
+  background: rgb(var(--color-soft-brown-rgb) / 12%);
   color: var(--color-text-primary);
   font-size: 0.75rem;
 }
@@ -142,7 +146,7 @@
   min-height: 42px;
   align-items: center;
   padding: 0.55rem 0.85rem;
-  border: 1px solid rgb(100 140 255 / 55%);
+  border: 1px solid rgb(var(--color-accent-rgb) / 55%);
   border-radius: 6px;
   background: transparent;
   color: var(--color-text-primary);
@@ -156,7 +160,7 @@
 
 .project-card__details-button:hover {
   border-color: var(--color-accent);
-  background: rgb(100 140 255 / 12%);
+  background: rgb(var(--color-accent-rgb) / 12%);
 }
 
 .project-detail-modal {
@@ -169,11 +173,11 @@
   border-radius: 12px;
   background: var(--color-surface);
   color: var(--color-text-primary);
-  box-shadow: 0 28px 90px rgb(0 0 0 / 45%);
+  box-shadow: 0 28px 90px rgb(var(--color-dark-chocolate-rgb) / 24%);
 }
 
 .project-detail-modal::backdrop {
-  background: rgb(5 6 9 / 78%);
+  background: rgb(var(--color-dark-chocolate-rgb) / 68%);
   backdrop-filter: blur(5px);
 }
 
@@ -263,7 +267,7 @@
   padding: 0.4rem 0.65rem;
   border: 1px solid var(--color-border);
   border-radius: 999px;
-  background: rgb(255 255 255 / 3%);
+  background: rgb(var(--color-soft-brown-rgb) / 12%);
   font-size: 0.8rem;
 }
 
@@ -282,7 +286,7 @@
   padding: 0.7rem 0.85rem;
   border: 1px solid var(--color-border);
   border-radius: 7px;
-  background: rgb(255 255 255 / 2%);
+  background: rgb(var(--color-soft-brown-rgb) / 8%);
   color: var(--color-text-primary);
   font-size: 0.8rem;
   text-align: left;

@@ -1,5 +1,5 @@
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   font-family: 'Inter Variable', Inter, sans-serif;
   color: var(--color-text-primary);
   background-color: var(--color-background);
@@ -8,13 +8,23 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  --color-background: #101114;
-  --color-surface: #17191e;
-  --color-text-primary: #fff;
-  --color-text-secondary: #9a9da7;
-  --color-accent: #648cff;
-  --color-on-accent: #101114;
-  --color-border: rgb(255 255 255 / 9%);
+  --color-pure-white: #fff;
+  --color-warm-cream: #f7f1e8;
+  --color-soft-brown: #c6a17a;
+  --color-earth-brown: #8b5e3c;
+  --color-dark-chocolate: #2b1e18;
+
+  --color-background: var(--color-warm-cream);
+  --color-surface: var(--color-pure-white);
+  --color-text-primary: var(--color-dark-chocolate);
+  --color-text-secondary: var(--color-earth-brown);
+  --color-accent: var(--color-earth-brown);
+  --color-accent-hover: var(--color-dark-chocolate);
+  --color-on-accent: var(--color-pure-white);
+  --color-accent-rgb: 139 94 60;
+  --color-soft-brown-rgb: 198 161 122;
+  --color-dark-chocolate-rgb: 43 30 24;
+  --color-border: rgb(var(--color-dark-chocolate-rgb) / 14%);
 
   --font-family-base: 'Inter Variable', Inter, sans-serif;
   --font-size-small: 0.875rem;

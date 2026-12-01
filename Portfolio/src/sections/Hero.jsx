@@ -1,3 +1,4 @@
+import profilePicture from '../assets/pp.jpg'
 import siteConfig from '../data/siteConfig.js'
 import './Hero.css'
 
@@ -66,16 +67,12 @@ function Hero() {
       </div>
 
       <div className="hero__visual">
-        <div
-          aria-label="Profile image placeholder"
-          className="hero__portrait"
-          role="img"
-        >
-          <span aria-hidden="true" className="hero__portrait-orbit" />
-          <span aria-hidden="true" className="hero__portrait-initials">
-            HG
-          </span>
-          <span className="hero__portrait-caption">Profile photo</span>
+        <div className="hero__portrait">
+          <img
+            alt="Portrait of Hilina Guesh"
+            className="hero__portrait-image"
+            src={profilePicture}
+          />
         </div>
         <span aria-hidden="true" className="hero__visual-note">
           Building with curiosity
