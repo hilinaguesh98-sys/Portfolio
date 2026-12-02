@@ -8,25 +8,27 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  --color-pure-white: #fffefa;
-  --color-warm-cream: #f3ede3;
-  --color-soft-brown: #d0ae8b;
-  --color-earth-brown: #a66f48;
-  --color-chestnut: #70452f;
-  --color-dark-chocolate: #302019;
+  --color-pure-white: #f3ebdd;
+  --color-warm-cream: #f3ebdd;
+  --color-soft-brown: #d65a0a;
+  --color-earth-brown: #d65a0a;
+  --color-chestnut: #a83b08;
+  --color-dark-chocolate: #1b0b05;
+  --color-near-black: #090604;
 
-  --color-background: var(--color-warm-cream);
-  --color-surface: var(--color-pure-white);
-  --color-text-primary: var(--color-dark-chocolate);
-  --color-text-secondary: var(--color-chestnut);
-  --color-accent: var(--color-earth-brown);
-  --color-accent-hover: var(--color-dark-chocolate);
-  --color-on-accent: var(--color-pure-white);
-  --color-accent-rgb: 166 111 72;
-  --color-soft-brown-rgb: 208 174 139;
-  --color-pure-white-rgb: 255 254 250;
-  --color-chestnut-rgb: 112 69 47;
-  --color-dark-chocolate-rgb: 48 32 25;
+  --color-background: var(--color-near-black);
+  --color-surface: var(--color-dark-chocolate);
+  --color-text-primary: var(--color-warm-cream);
+  --color-text-secondary: rgb(var(--color-warm-cream-rgb) / 78%);
+  --color-accent: #ff8c00;
+  --color-accent-hover: var(--color-soft-brown);
+  --color-on-accent: var(--color-near-black);
+  --color-accent-rgb: 255 140 0;
+  --color-soft-brown-rgb: 214 90 10;
+  --color-pure-white-rgb: 243 235 221;
+  --color-warm-cream-rgb: 243 235 221;
+  --color-chestnut-rgb: 168 59 8;
+  --color-dark-chocolate-rgb: 27 11 5;
   --color-border: rgb(var(--color-dark-chocolate-rgb) / 14%);
 
   --font-family-base: 'Inter Variable', Inter, sans-serif;

@@ -142,12 +142,12 @@
 }
 
 .skill-card__icon--soft {
-  color: var(--color-dark-chocolate);
+  color: var(--color-accent);
   background: rgb(var(--color-soft-brown-rgb) / 20%);
 }
 
 .skill-card__icon--chocolate {
-  color: var(--color-dark-chocolate);
+  color: var(--color-text-primary);
 }
 
 .skill-card__name {

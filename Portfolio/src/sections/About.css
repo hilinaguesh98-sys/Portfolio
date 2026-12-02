@@ -60,6 +60,10 @@
   color: var(--color-text-secondary);
 }
 
+.about-section__title {
+  font-size: clamp(2rem, 4vw, 3.25rem);
+}
+
 .about-section__copy > p:not(.about-section__eyebrow) {
   max-width: 650px;
   margin: 1.5rem 0 0;

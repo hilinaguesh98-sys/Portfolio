@@ -10,9 +10,9 @@ function About() {
       <div className="about-section__inner">
         <div className="about-section__copy">
           <p className="about-section__eyebrow">A little about me</p>
-          <h2 className="about-section__title" id="about-title">
-          
-          </h2>
+          <h4 className="about-section__title" id="about-title">
+              A bit about who I am.
+          </h4>
           <p>
             I'm passionate about software development and enjoy exploring how 
             technology can be used to build useful solutions to
