@@ -245,6 +245,16 @@
   line-height: 1.7;
 }
 
+.project-detail-modal__features {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding-left: 1.2rem;
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
 .project-detail-modal__technologies {
   display: flex;
   flex-wrap: wrap;

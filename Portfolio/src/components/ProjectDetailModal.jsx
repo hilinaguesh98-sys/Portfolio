@@ -77,6 +77,27 @@ function ProjectDetailModal({ project, onClose }) {
             <p>{project.purpose}</p>
           </section>
 
+          <section aria-labelledby={`${project.slug}-features-title`}>
+            <h3 id={`${project.slug}-features-title`}>Key features</h3>
+            <ul className="project-detail-modal__features">
+              {project.features.map((feature) => (
+                <li key={feature}>{feature}</li>
+              ))}
+            </ul>
+          </section>
+
+          <section aria-labelledby={`${project.slug}-highlights-title`}>
+            <h3 id={`${project.slug}-highlights-title`}>
+              Technical highlights
+            </h3>
+            <p>{project.technicalHighlights}</p>
+          </section>
+
+          <section aria-labelledby={`${project.slug}-note-title`}>
+            <h3 id={`${project.slug}-note-title`}>Development note</h3>
+            <p>{project.developmentNote}</p>
+          </section>
+
           {project.technologies.length > 0 && (
             <section aria-labelledby={`${project.slug}-stack-title`}>
               <h3 id={`${project.slug}-stack-title`}>Technology stack</h3>
