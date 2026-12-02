@@ -1,10 +1,5 @@
 import './Education.css'
 
-const coursework = [
-  'C Programming',
-  'Object-Oriented Programming with C++',
-]
-
 function Education() {
   return (
     <section
@@ -14,13 +9,14 @@ function Education() {
     >
       <div className="education-section__inner">
         <header className="education-section__header">
-          <p className="education-section__eyebrow">Education</p>
+          <p className="education-section__eyebrow">Education &amp; Training</p>
           <h2 className="education-section__title" id="education-title">
-            Learning the fundamentals.
+            Building knowledge through learning and practice.
           </h2>
           <p className="education-section__intro">
-            Building a strong computer science foundation through university
-            study and continued practice.
+            A combination of academic foundations and practical software
+            development training, with a focus on building real-world
+            applications.
           </p>
         </header>
 
@@ -30,18 +26,28 @@ function Education() {
               <span />
             </div>
             <article className="education-card">
-              <p className="education-card__eyebrow">University studies</p>
-              <h3>Computer Science and Engineering</h3>
-              <p className="education-card__year">Third-year student</p>
-
-              <div className="education-card__coursework">
-                <h4>Relevant coursework</h4>
-                <ul>
-                  {coursework.map((course) => (
-                    <li key={course}>{course}</li>
-                  ))}
-                </ul>
-              </div>
+              <p className="education-card__eyebrow">01 — IBT College</p>
+              <h3>Full-Stack Software Development Trainee</h3>
+              <p className="education-card__description">
+                Practical training focused on full-stack software development,
+                building web applications, and developing frontend and backend
+                skills.
+              </p>
+            </article>
+          </li>
+          <li className="education-timeline__item">
+            <div className="education-timeline__marker" aria-hidden="true">
+              <span />
+            </div>
+            <article className="education-card">
+              <p className="education-card__eyebrow">
+                02 — Computer Science and Engineering
+              </p>
+              <h3>University Studies</h3>
+              <p className="education-card__description">
+                Developing a foundation in computer science, programming,
+                problem-solving, and software engineering.
+              </p>
             </article>
           </li>
         </ol>
