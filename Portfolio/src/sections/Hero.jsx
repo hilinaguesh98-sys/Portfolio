@@ -1,4 +1,3 @@
-import heroPicture from '../assets/hero.png'
 import './Hero.css'
 
 function Hero() {
@@ -7,7 +6,7 @@ function Hero() {
       <img
         alt="Hilina Guesh portfolio hero"
         className="hero__image"
-        src={heroPicture}
+        src="/hero.png"
       />
     </section>
   )
