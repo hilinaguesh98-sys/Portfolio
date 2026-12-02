@@ -8,22 +8,25 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  --color-pure-white: #fff;
-  --color-warm-cream: #f7f1e8;
-  --color-soft-brown: #c6a17a;
-  --color-earth-brown: #8b5e3c;
-  --color-dark-chocolate: #2b1e18;
+  --color-pure-white: #fffefa;
+  --color-warm-cream: #f3ede3;
+  --color-soft-brown: #d0ae8b;
+  --color-earth-brown: #a66f48;
+  --color-chestnut: #70452f;
+  --color-dark-chocolate: #302019;
 
   --color-background: var(--color-warm-cream);
   --color-surface: var(--color-pure-white);
   --color-text-primary: var(--color-dark-chocolate);
-  --color-text-secondary: var(--color-earth-brown);
+  --color-text-secondary: var(--color-chestnut);
   --color-accent: var(--color-earth-brown);
   --color-accent-hover: var(--color-dark-chocolate);
   --color-on-accent: var(--color-pure-white);
-  --color-accent-rgb: 139 94 60;
-  --color-soft-brown-rgb: 198 161 122;
-  --color-dark-chocolate-rgb: 43 30 24;
+  --color-accent-rgb: 166 111 72;
+  --color-soft-brown-rgb: 208 174 139;
+  --color-pure-white-rgb: 255 254 250;
+  --color-chestnut-rgb: 112 69 47;
+  --color-dark-chocolate-rgb: 48 32 25;
   --color-border: rgb(var(--color-dark-chocolate-rgb) / 14%);
 
   --font-family-base: 'Inter Variable', Inter, sans-serif;
@@ -60,7 +63,18 @@ body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
-  background: var(--color-background);
+  background:
+    radial-gradient(
+      ellipse at 88% 0%,
+      rgb(var(--color-soft-brown-rgb) / 13%),
+      transparent 38rem
+    ),
+    var(--color-background);
+}
+
+::selection {
+  background: rgb(var(--color-accent-rgb) / 22%);
+  color: var(--color-text-primary);
 }
 
 button,
@@ -91,8 +105,38 @@ select {
   scroll-margin-top: var(--navigation-height);
 }
 
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .about-section__copy,
+  .about-section__card,
+  .skills-category,
+  .project-card {
+    animation: reveal-rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 32%;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .about-section__copy,
+  .about-section__card,
+  .skills-category,
+  .project-card {
+    animation: none;
   }
 }

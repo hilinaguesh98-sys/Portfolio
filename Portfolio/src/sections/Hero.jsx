@@ -5,6 +5,29 @@ import './Hero.css'
 function Hero() {
   const { github, linkedin } = siteConfig.links
 
+  function handlePointerMove(event) {
+    if (event.pointerType === 'touch') return
+
+    const bounds = event.currentTarget.getBoundingClientRect()
+    const x = ((event.clientX - bounds.left) / bounds.width - 0.5) * 2
+    const y = ((event.clientY - bounds.top) / bounds.height - 0.5) * 2
+    const visual = event.currentTarget
+
+    visual.style.setProperty('--tilt-x', `${-y * 8}deg`)
+    visual.style.setProperty('--tilt-y', `${x * 8}deg`)
+    visual.style.setProperty('--shift-x', `${x * 6}px`)
+    visual.style.setProperty('--shift-y', `${y * 6}px`)
+  }
+
+  function handlePointerLeave(event) {
+    const visual = event.currentTarget
+
+    visual.style.setProperty('--tilt-x', '0deg')
+    visual.style.setProperty('--tilt-y', '0deg')
+    visual.style.setProperty('--shift-x', '0px')
+    visual.style.setProperty('--shift-y', '0px')
+  }
+
   return (
     <section aria-labelledby="hero-title" className="hero">
       <div className="hero__content">
@@ -67,7 +90,17 @@ function Hero() {
         )}
       </div>
 
-      <div className="hero__visual">
+      <div
+        className="hero__visual"
+        onPointerLeave={handlePointerLeave}
+        onPointerMove={handlePointerMove}
+      >
+        <div aria-hidden="true" className="hero__artifact">
+          <span className="hero__artifact-orbit hero__artifact-orbit--outer" />
+          <span className="hero__artifact-orbit hero__artifact-orbit--inner" />
+          <span className="hero__artifact-orbit hero__artifact-orbit--equator" />
+          <span className="hero__artifact-core" />
+        </div>
         <div className="hero__portrait">
           <img
             alt="Portrait of Hilina Guesh"

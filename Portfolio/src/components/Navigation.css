@@ -3,7 +3,7 @@
   z-index: 10;
   top: 0;
   border-bottom: 1px solid var(--color-border);
-  background: rgb(247 241 232 / 92%);
+  background: rgb(243 237 227 / 92%);
   backdrop-filter: blur(16px);
 }
 
@@ -29,6 +29,14 @@
   font-weight: 700;
   letter-spacing: -0.08em;
   text-decoration: none;
+  transition:
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.site-nav__brand:hover {
+  color: var(--color-accent);
+  transform: translateY(-1px);
 }
 
 .site-nav__brand span {
@@ -53,12 +61,18 @@
   font-size: var(--font-size-small);
   font-weight: 500;
   text-decoration: none;
-  transition: color 160ms ease;
+  transition:
+    color 160ms ease,
+    transform 160ms ease;
 }
 
 .primary-nav__link:hover,
 .primary-nav__link[aria-current='location'] {
   color: var(--color-text-primary);
+}
+
+.primary-nav__link:hover {
+  transform: translateY(-1px);
 }
 
 .primary-nav__link[aria-current='location']::after {
@@ -77,6 +91,11 @@
   border: 1px solid rgb(var(--color-accent-rgb) / 55%);
   border-radius: 6px;
   color: var(--color-text-primary);
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
 }
 
 .primary-nav__link--contact:hover,
@@ -84,6 +103,7 @@
   border-color: var(--color-accent);
   background: rgb(var(--color-accent-rgb) / 12%);
   color: var(--color-text-primary);
+  box-shadow: 0 8px 20px rgb(var(--color-dark-chocolate-rgb) / 8%);
 }
 
 .primary-nav__link--contact[aria-current='location']::after {
@@ -184,8 +204,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .site-nav__brand,
   .site-nav__toggle span,
   .primary-nav__link {
     transition: none;
+  }
+
+  .site-nav__brand:hover,
+  .primary-nav__link:hover {
+    transform: none;
   }
 }
