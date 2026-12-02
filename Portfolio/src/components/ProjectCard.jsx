@@ -1,9 +1,9 @@
-import ProjectImagePlaceholder from './ProjectImagePlaceholder.jsx'
+import ProjectHeroImage from './ProjectHeroImage.jsx'
 
 function ProjectCard({ project, onViewDetails }) {
   return (
     <article aria-labelledby={`${project.slug}-title`} className="project-card">
-      <ProjectImagePlaceholder projectName={project.name} />
+      <ProjectHeroImage project={project} />
 
       <div className="project-card__content">
         <header className="project-card__header">
@@ -31,21 +31,16 @@ function ProjectCard({ project, onViewDetails }) {
             View Details
           </button>
 
-          <div aria-label={`${project.name} project links`} className="project-card__links">
-            <button
-              disabled
-              title="GitHub link not provided"
-              type="button"
-            >
+          <div
+            aria-label={`${project.name} project links`}
+            className="project-card__links"
+          >
+            <a href={project.githubUrl} rel="noreferrer" target="_blank">
               GitHub
-            </button>
-            <button
-              disabled
-              title="Live demo link not provided"
-              type="button"
-            >
+            </a>
+            <a href={project.liveDemoUrl} rel="noreferrer" target="_blank">
               Live Demo
-            </button>
+            </a>
           </div>
         </div>
       </div>

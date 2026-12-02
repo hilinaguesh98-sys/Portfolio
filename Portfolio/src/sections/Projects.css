@@ -62,13 +62,12 @@
   box-shadow: 0 28px 68px rgb(var(--color-dark-chocolate-rgb) / 14%);
 }
 
-.project-image-placeholder {
-  display: flex;
+.project-hero-image {
+  display: block;
+  width: 100%;
   aspect-ratio: 16 / 9;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.65rem;
+  object-fit: cover;
+  object-position: top;
   border-bottom: 1px solid var(--color-border);
   background:
     linear-gradient(
@@ -77,18 +76,6 @@
       transparent 58%
     ),
     var(--color-background);
-  color: var(--color-text-secondary);
-  font-size: 0.8rem;
-}
-
-.project-image-placeholder__icon {
-  width: 2rem;
-  height: 2rem;
-  color: var(--color-accent);
-}
-
-.project-card > .project-image-placeholder {
-  border-bottom: 1px solid var(--color-border);
 }
 
 .project-card__content {
@@ -279,9 +266,8 @@
   border-top: 1px solid var(--color-border);
 }
 
-.project-detail-modal__links button {
+.project-detail-modal__links a {
   display: grid;
-  gap: 0.2rem;
   min-width: 150px;
   padding: 0.7rem 0.85rem;
   border: 1px solid var(--color-border);
@@ -290,16 +276,15 @@
   color: var(--color-text-primary);
   font-size: 0.8rem;
   text-align: left;
+  text-decoration: none;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease;
 }
 
-.project-detail-modal__links button span {
-  color: var(--color-text-secondary);
-  font-size: 0.7rem;
-}
-
-.project-detail-modal__links button:disabled {
-  cursor: not-allowed;
-  opacity: 0.7;
+.project-detail-modal__links a:hover {
+  border-color: var(--color-accent);
+  background: rgb(var(--color-accent-rgb) / 12%);
 }
 
 .project-card__links {
@@ -309,19 +294,25 @@
   gap: 0.5rem;
 }
 
-.project-card__links button {
+.project-card__links a {
+  display: inline-flex;
   min-height: 42px;
+  align-items: center;
   padding: 0.5rem 0.65rem;
   border: 1px solid var(--color-border);
   border-radius: 6px;
   background: transparent;
   color: var(--color-text-secondary);
   font-size: 0.75rem;
+  text-decoration: none;
+  transition:
+    border-color 160ms ease,
+    color 160ms ease;
 }
 
-.project-card__links button:disabled {
-  cursor: not-allowed;
-  opacity: 0.65;
+.project-card__links a:hover {
+  border-color: var(--color-accent);
+  color: var(--color-text-primary);
 }
 
 @media (max-width: 700px) {
@@ -349,7 +340,9 @@
 @media (prefers-reduced-motion: reduce) {
   .project-card,
   .project-card__details-button,
-  .project-detail-modal__close {
+  .project-detail-modal__close,
+  .project-detail-modal__links a,
+  .project-card__links a {
     transition: none;
   }
 

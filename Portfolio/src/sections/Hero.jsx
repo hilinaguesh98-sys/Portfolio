@@ -10,7 +10,7 @@ function Hero() {
       <div className="hero__content">
         <p className="hero__eyebrow">
           <span aria-hidden="true" />
-          Third-year CSE student
+          full stack web developer
         </p>
 
         <h1 className="hero__title" id="hero-title">
@@ -21,15 +21,16 @@ function Hero() {
         <p className="hero__role">
           <span>Full-Stack Web Developer</span>
           <span aria-hidden="true" className="hero__role-divider">
-            |
+            
           </span>
-          Computer Science and Engineering Student.
+         
         </p>
 
         <p className="hero__intro">
-          I&apos;m a third-year Computer Science and Engineering student with a
-          strong interest in developing modern web applications and solving
-          real-world problems.
+          I specialize in building modern, responsive, and scalable web applications. 
+          Passionate about developing real-time solutions, 
+          designing seamless user experiences, 
+          and solving real-world challenges through technology.
         </p>
 
         <div className="hero__actions">

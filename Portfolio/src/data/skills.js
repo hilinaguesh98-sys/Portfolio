@@ -27,6 +27,16 @@ const skillCategories = [
       { name: 'Python', mark: 'Py', color: 'soft' },
       { name: 'C#', mark: 'C#', color: 'chocolate' },
       { name: '.NET', mark: '.N', color: 'chocolate' },
+      { name: 'Node.js', mark: 'N', color: 'soft' },
+    ],
+  },
+  {
+    title: 'Database',
+    description: 'Technologies for storing and querying application data.',
+    skills: [
+      { name: 'PostgreSQL', mark: 'Pg', color: 'earth' },
+      { name: 'MySQL', mark: 'My', color: 'soft' },
+      { name: 'SQL', mark: 'SQL', color: 'chocolate' },
     ],
   },
 ]

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import ProjectImagePlaceholder from './ProjectImagePlaceholder.jsx'
+import ProjectHeroImage from './ProjectHeroImage.jsx'
 
 function ProjectDetailModal({ project, onClose }) {
   const dialogRef = useRef(null)
@@ -64,7 +64,7 @@ function ProjectDetailModal({ project, onClose }) {
           </button>
         </header>
 
-        <ProjectImagePlaceholder projectName={project.name} />
+        <ProjectHeroImage project={project} />
 
         <div className="project-detail-modal__body">
           <section aria-labelledby={`${project.slug}-about-title`}>
@@ -93,22 +93,12 @@ function ProjectDetailModal({ project, onClose }) {
           aria-label={`${project.name} project links`}
           className="project-detail-modal__links"
         >
-          <button
-            aria-label="GitHub repository link not provided"
-            disabled
-            type="button"
-          >
+          <a href={project.githubUrl} rel="noreferrer" target="_blank">
             GitHub repository
-            <span>Link not provided</span>
-          </button>
-          <button
-            aria-label="Live demo link not provided"
-            disabled
-            type="button"
-          >
+          </a>
+          <a href={project.liveDemoUrl} rel="noreferrer" target="_blank">
             Live demo
-            <span>Link not provided</span>
-          </button>
+          </a>
         </div>
       </div>
     </dialog>
